@@ -73,12 +73,15 @@ window.addEventListener("load", async () => {
   if (!ipresponse.ok) return;
   let ipdata = await ipresponse.json();
 
+  const cityName =
+    ipdata.city?.names?.en || ipdata.city?.name || ipdata.state?.name;
   const latitude = ipdata.location?.latitude;
   const longitude = ipdata.location?.longitude;
   const locationQuery =
-    latitude !== undefined && longitude !== undefined
+    cityName ||
+    (latitude !== undefined && longitude !== undefined
       ? `${latitude},${longitude}`
-      : ipdata.city?.name;
+      : "");
   if (!locationQuery) return;
 
   //weather api
