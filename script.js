@@ -57,8 +57,9 @@ foreicon.addEventListener("click", () => {
 
 submitbtn.addEventListener("click", async (evt) => {
   evt.preventDefault();
-  if (search.value === "") {
+  if (search.value.trim() === "") {
     alert("Please enter city name");
+    return;
   }
 
   weatherapi();
@@ -67,21 +68,21 @@ submitbtn.addEventListener("click", async (evt) => {
 
 window.addEventListener("load", async () => {
   //ipurl
-  let ipurl = `https://api.geoapify.com/v1/ipinfo?apiKey=3beafeb20f6a47f8b28f457fca6bef94`;
+  let ipurl = "/.netlify/functions/ipinfo";
   let ipresponse = await fetch(ipurl);
   let ipdata = await ipresponse.json();
   //weather api
-  let weatherURLBase = `https://api.weatherapi.com/v1/forecast.json?key=39e38d5b03284e95a19102439241107&q=${ipdata.city.name}&days=5`;
+  let weatherURLBase = `/.netlify/functions/weather?q=${encodeURIComponent(ipdata.city.name)}&days=5`;
   let weatherresponse = await fetch(weatherURLBase);
   let weatherdata = await weatherresponse.json();
   //airquality api
-  let airqualityURL = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${ipdata.location.latitude}&lon=${ipdata.location.longitude}&appid=caaf27dbce8b55041d5283719e9a071c&units=metric`;
+  let airqualityURL = `/.netlify/functions/airquality?lat=${encodeURIComponent(ipdata.location.latitude)}&lon=${encodeURIComponent(ipdata.location.longitude)}`;
   let airqualityresponse = await fetch(airqualityURL);
   let airqualitydata = await airqualityresponse.json();
   
   weatherinfo(weatherresponse, weatherdata, airqualitydata);
   //forecast api
-  let forecastURL = `https://api.weatherapi.com/v1/forecast.json?key=39e38d5b03284e95a19102439241107&q=${ipdata.city.name}&days=5`;
+  let forecastURL = `/.netlify/functions/weather?q=${encodeURIComponent(ipdata.city.name)}&days=5`;
   let forecastresponse = await fetch(forecastURL);
   let forecastdata = await forecastresponse.json();
   forecastinfo(forecastdata);
@@ -102,15 +103,18 @@ window.addEventListener("load", async () => {
 
 const weatherapi = async () => {
   //weather api
-  let weatherURLBase = `https://api.weatherapi.com/v1/forecast.json?key=39e38d5b03284e95a19102439241107&q=${search.value}&days=5`;
+  let weatherURLBase = `/.netlify/functions/weather?q=${encodeURIComponent(search.value.trim())}&days=5`;
   let weatherresponse = await fetch(weatherURLBase);
   let weatherdata = await weatherresponse.json();
   //airquality api
-  let latitude = weatherdata.location.lat;
-  let longitude = weatherdata.location.lon;
-  let airqualityURL = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${latitude}&lon=${longitude}&appid=caaf27dbce8b55041d5283719e9a071c&units=metric`;
-  let airqualityresponse = await fetch(airqualityURL);
-  let airqualitydata = await airqualityresponse.json();
+  let airqualitydata = null;
+  if (weatherresponse.ok && weatherdata.location) {
+    let latitude = weatherdata.location.lat;
+    let longitude = weatherdata.location.lon;
+    let airqualityURL = `/.netlify/functions/airquality?lat=${encodeURIComponent(latitude)}&lon=${encodeURIComponent(longitude)}`;
+    let airqualityresponse = await fetch(airqualityURL);
+    airqualitydata = await airqualityresponse.json();
+  }
 
   weatherinfo(weatherresponse, weatherdata, airqualitydata);
 };
@@ -631,8 +635,9 @@ const weatherinfo = async (weatherresponse, weatherdata, airqualitydata) => {
 
 const forecastapi = async () => {
   //forecast api
-  let forecastURL = `https://api.weatherapi.com/v1/forecast.json?key=39e38d5b03284e95a19102439241107&q=${search.value}&days=5`;
+  let forecastURL = `/.netlify/functions/weather?q=${encodeURIComponent(search.value.trim())}&days=5`;
   let forecastresponse = await fetch(forecastURL);
+  if (!forecastresponse.ok) return;
   let forecastdata = await forecastresponse.json();
   forecastinfo(forecastdata);
 };

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Get help with the WeatherWay website or AI integration and troubleshoot weather, forecast, and air-quality results."
+    />
+    <title>Support | WeatherWay</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --background: #f2f7fb;
+        --surface: #fff;
+        --ink: #152b3c;
+        --muted: #425567;
+        --link: #075780;
+        --line: #b6cfdf;
+        --active: #dceef8;
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --background: #111f2d;
+          --surface: #0e1924;
+          --ink: #e8f1f8;
+          --muted: #b5c8d7;
+          --link: #a0d9fc;
+          --line: #345065;
+          --active: #203e54;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--ink);
+        font:
+          1rem / 1.65 Poppins,
+          system-ui,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: var(--link);
+        text-decoration: none;
+        text-underline-offset: 0.17em;
+      }
+      main a {
+        text-decoration: underline;
+      }
+      main a:hover {
+        text-decoration-thickness: 0.14em;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 3px;
+      }
+      .shell {
+        width: min(calc(100% - 2.5rem), 45rem);
+        margin-inline: auto;
+      }
+      .skip-link {
+        position: absolute;
+        inset: 0.75rem auto auto 0.75rem;
+        padding: 0.5rem 0.75rem;
+        background: var(--surface);
+      }
+      .skip-link:not(:focus) {
+        clip-path: inset(50%);
+      }
+      .site-header {
+        background: var(--surface);
+        border-block-start: 4px solid var(--link);
+        border-block-end: 1px solid var(--line);
+      }
+      .header-row,
+      .site-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .header-row {
+        justify-content: space-between;
+        gap: 0.25rem 1.25rem;
+        padding-block: 0.55rem;
+      }
+      .site-nav {
+        gap: 0.25rem;
+      }
+      .brand,
+      .site-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.75rem;
+      }
+      .brand {
+        color: var(--ink);
+        font:
+          700 1.2rem / 1.2 Jost,
+          system-ui,
+          sans-serif;
+      }
+      .site-nav a {
+        padding-inline: 0.55rem;
+        font-size: 0.9375rem;
+      }
+      .site-nav [aria-current="page"] {
+        background: var(--active);
+        font-weight: 650;
+      }
+      main {
+        padding-block: clamp(1.75rem, 5vw, 3.5rem) 2rem;
+      }
+      .page-heading {
+        border-block-end: 1px solid var(--line);
+        padding-block-end: 1rem;
+        margin-block-end: 1.5rem;
+      }
+      h1,
+      h2 {
+        font-family: Jost, system-ui, sans-serif;
+        line-height: 1.2;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3rem);
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        margin-block: 1.75rem 0.65rem;
+        font-size: 1.3rem;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
+        margin-block: 0.65rem 0;
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+      main p,
+      main ul {
+        max-inline-size: 70ch;
+        margin-block: 0 0.8rem;
+      }
+      ul {
+        padding-inline-start: 1.4rem;
+      }
+      li + li {
+        margin-block-start: 0.6rem;
+      }
+      .site-footer {
+        border-block-start: 1px solid var(--line);
+        padding-block: 1rem 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="https://weatherwayapp.netlify.app/"
+          >WeatherWay</a
+        >
+        <nav class="site-nav" aria-label="Support and policies">
+          <a href="/support.html" aria-current="page">Support</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="shell" tabindex="-1">
+      <div class="page-heading">
+        <h1>Support</h1>
+        <p class="meta">
+          <span><strong>Publisher:</strong> WeatherWay</span>
+        </p>
+      </div>
+      <p>
+        WeatherWay is an independently maintained learning project for checking
+        current weather, forecasts, and air quality. You can use it on the
+        <a href="https://weatherwayapp.netlify.app/">WeatherWay website</a> or
+        as an integration in supported AI clients. Coverage and available
+        features depend on the location, data provider, and client.
+      </p>
+
+      <h2>Get help</h2>
+      <p>
+        For a problem with WeatherWay, email
+        <a href="mailto:hafizareebirfan@gmail.com">hafizareebirfan@gmail.com</a
+        >. Tell us whether you were using the website or an AI client, the
+        approximate city or region, when the problem happened, and what you
+        expected to see. If you saw an error message, include only the part
+        relevant to the problem.
+      </p>
+      <p>
+        Please don’t send passwords, API keys, full chat transcripts, home
+        addresses, or precise coordinates. This is a small project and does not
+        offer a guaranteed response time. See the
+        <a href="/privacy.html">Privacy Policy</a> for how we use support
+        messages.
+      </p>
+
+      <h2>Common problems</h2>
+      <ul>
+        <li>
+          <strong>Wrong place:</strong> Include the city name. Add a region or
+          country if several places share the name. If the integration asks for
+          coordinates, use the coordinates of the place you want to check.
+        </li>
+        <li>
+          <strong>No result or an older reading:</strong> Some areas have
+          limited coverage, and data can arrive late. Try a nearby city, or
+          check with your local weather or environmental agency.
+        </li>
+        <li>
+          <strong>The weather card didn’t open:</strong> Try a fresh chat with
+          the WeatherWay integration selected. If you can only see a text
+          result, note which client and device you’re using. Contact the AI
+          platform for issues with installing the integration or signing in to
+          the platform itself.
+        </li>
+      </ul>
+      <p>
+        WeatherWay is not an emergency service. For urgent weather warnings or
+        air-quality guidance, follow the advice of your local authorities.
+      </p>
+      <p>See also the <a href="/terms.html">Terms of Use</a>.</p>
+    </main>
+    <footer class="shell site-footer">
+      <a href="https://weatherwayapp.netlify.app/">Back to WeatherWay</a>
+    </footer>
+  </body>
+</html>

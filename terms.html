@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Read the terms for using the WeatherWay website and AI integration, including weather-data limits and third-party rights."
+    />
+    <title>Terms of Use | WeatherWay</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --background: #f2f7fb;
+        --surface: #fff;
+        --ink: #152b3c;
+        --muted: #425567;
+        --link: #001d2c;
+        --line: #b6cfdf;
+        --active: #dceef8;
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --background: #111f2d;
+          --surface: #0e1924;
+          --ink: #e8f1f8;
+          --muted: #b5c8d7;
+          --link: #a0d9fc;
+          --line: #345065;
+          --active: #203e54;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--ink);
+        font:
+          1rem / 1.65 Poppins,
+          system-ui,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: var(--link);
+        text-decoration: none;
+        text-underline-offset: 0.17em;
+      }
+      main a {
+        text-decoration: underline;
+      }
+      main a:hover {
+        text-decoration-thickness: 0.14em;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 3px;
+      }
+      .shell {
+        width: min(calc(100% - 2.5rem), 45rem);
+        margin-inline: auto;
+      }
+      .skip-link {
+        position: absolute;
+        inset: 0.75rem auto auto 0.75rem;
+        padding: 0.5rem 0.75rem;
+        background: var(--surface);
+      }
+      .skip-link:not(:focus) {
+        clip-path: inset(50%);
+      }
+      .site-header {
+        background: var(--surface);
+        border-block-start: 4px solid var(--link);
+        border-block-end: 1px solid var(--line);
+      }
+      .header-row,
+      .site-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .header-row {
+        justify-content: space-between;
+        gap: 0.25rem 1.25rem;
+        padding-block: 0.55rem;
+      }
+      .site-nav {
+        gap: 0.25rem;
+      }
+      .brand,
+      .site-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.75rem;
+      }
+      .brand {
+        color: var(--ink);
+        font:
+          700 1.2rem / 1.2 Jost,
+          system-ui,
+          sans-serif;
+      }
+      .site-nav a {
+        padding-inline: 0.55rem;
+        font-size: 0.9375rem;
+      }
+      .site-nav [aria-current="page"] {
+        background: var(--active);
+        font-weight: 650;
+      }
+      main {
+        padding-block: clamp(1.75rem, 5vw, 3.5rem) 2rem;
+      }
+      .page-heading {
+        border-block-end: 1px solid var(--line);
+        padding-block-end: 1rem;
+        margin-block-end: 1.5rem;
+      }
+      h1,
+      h2 {
+        font-family: Jost, system-ui, sans-serif;
+        line-height: 1.2;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3rem);
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        margin-block: 1.75rem 0.65rem;
+        font-size: 1.3rem;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
+        margin-block: 0.65rem 0;
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+      main p,
+      main ul {
+        max-inline-size: 70ch;
+        margin-block: 0 0.8rem;
+      }
+      ul {
+        padding-inline-start: 1.4rem;
+      }
+      li + li {
+        margin-block-start: 0.6rem;
+      }
+      .site-footer {
+        border-block-start: 1px solid var(--line);
+        padding-block: 1rem 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="https://weatherwayapp.netlify.app/"
+          >WeatherWay</a
+        >
+        <nav class="site-nav" aria-label="Support and policies">
+          <a href="/support.html">Support</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html" aria-current="page">Terms of Use</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="shell" tabindex="-1">
+      <div class="page-heading">
+        <h1>Terms of Use</h1>
+        <p class="meta">
+          <span
+            ><strong>Effective date:</strong>
+            <time datetime="2026-12-01">December 1, 2026</time></span
+          >
+          <span><strong>Publisher:</strong> WeatherWay</span>
+        </p>
+      </div>
+      <p>
+        These terms apply to the
+        <a href="https://weatherwayapp.netlify.app/">WeatherWay website</a> and
+        the WeatherWay integration for AI assistants. WeatherWay started as a
+        JavaScript learning project. It provides weather, forecast, and
+        air-quality lookups for general information.
+      </p>
+
+      <h2>Use weather data with care</h2>
+      <p>
+        Forecasts are estimates. Air-quality readings and forecasts may be
+        delayed, unavailable, inaccurate, or representative of an area rather
+        than your exact location. An AI assistant may summarize or display the
+        results differently from the original data. Use local official
+        forecasts, environmental agencies, and emergency services for warnings
+        and decisions involving safety or health. Do not rely on WeatherWay as
+        your sole source for those decisions.
+      </p>
+
+      <h2>Acceptable use</h2>
+      <p>
+        Use WeatherWay lawfully and do not interfere with its operation, bypass
+        usage limits, or attempt to access systems or information you are not
+        authorized to access. Do not submit credentials, payment details, or
+        unnecessary personal information in a weather query or support request.
+      </p>
+
+      <h2>Third-party services and rights</h2>
+      <p>
+        WeatherWay uses data from
+        <a href="https://www.weatherapi.com/">WeatherAPI.com</a> and
+        <a href="https://openweathermap.org/">OpenWeather</a>. The WeatherWay
+        integration uses SoftTech AI to connect to supported AI clients. A
+        third-party service’s own terms and privacy policy may apply to your use
+        of that service. Using WeatherWay does not give you a license to
+        redistribute the weather data or use a provider’s name or logo beyond
+        what its terms allow.
+      </p>
+      <p>
+        WeatherWay is not an official weather authority. The project’s
+        availability in an AI client does not imply that the platform or a data
+        provider operates or endorses it. If project code is made available
+        separately, its published license governs that code; these terms do not
+        grant an open-source license.
+      </p>
+
+      <h2>Availability and changes</h2>
+      <p>
+        We may change, limit, or discontinue the project or a particular
+        provider connection. We do not guarantee continuous availability or the
+        accuracy, freshness, or coverage of every result. Nothing in these terms
+        limits rights that applicable law does not allow us to restrict.
+      </p>
+      <p>
+        For questions or to report a problem, visit
+        <a href="/support.html">WeatherWay Support</a>. See the
+        <a href="/privacy.html">Privacy Policy</a> for details about information
+        used by the site and integration.
+      </p>
+    </main>
+    <footer class="shell site-footer">
+      <a href="https://weatherwayapp.netlify.app/">Back to WeatherWay</a>
+    </footer>
+  </body>
+</html>

@@ -203,7 +203,9 @@ img {
 .forecast {
   display: flex;
   flex-wrap: wrap;
-  transition: max-height 0.3s ease, opacity 0.3s ease;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.3s ease;
   max-height: 200px;
   opacity: 1;
   padding: 2rem 0 0 0;
@@ -303,14 +305,34 @@ img {
   padding-left: 20px;
 }
 .footer {
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
   position: absolute;
-  bottom: 2rem;
-  left: 0;
-  right: 0;
+  bottom: 0;
+  width: 100%;
+  margin-bottom: 20px;
+  padding-inline: 12px;
 }
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.links li {
+  margin-right: 15px;
+  cursor: pointer;
+}
+.links a {
+  text-decoration: none;
+  color: #454545;
+}
+
 .footer p {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
   font-family: "Poppins", sans-serif;
   color: #454545;
@@ -538,8 +560,8 @@ img {
     text-align: right;
   }
 }
-@media only screen and (max-height : 700px) {
-  .footer{
+@media only screen and (max-height: 700px) {
+  .footer {
     bottom: -2rem;
   }
 }

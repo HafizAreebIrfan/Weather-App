@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Find out how the WeatherWay website and AI integration use location, requests, stored results, and support information."
+    />
+    <title>Privacy Policy | WeatherWay</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --background: #f2f7fb;
+        --surface: #fff;
+        --ink: #152b3c;
+        --muted: #425567;
+        --link: #075780;
+        --line: #b6cfdf;
+        --active: #dceef8;
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --background: #111f2d;
+          --surface: #0e1924;
+          --ink: #e8f1f8;
+          --muted: #b5c8d7;
+          --link: #a0d9fc;
+          --line: #345065;
+          --active: #203e54;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--ink);
+        font:
+          1rem / 1.65 Poppins,
+          system-ui,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: var(--link);
+        text-decoration: none;
+        text-underline-offset: 0.17em;
+      }
+      main a {
+        text-decoration: underline;
+      }
+      main a:hover {
+        text-decoration-thickness: 0.14em;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 3px;
+      }
+      .shell {
+        width: min(calc(100% - 2.5rem), 45rem);
+        margin-inline: auto;
+      }
+      .skip-link {
+        position: absolute;
+        inset: 0.75rem auto auto 0.75rem;
+        padding: 0.5rem 0.75rem;
+        background: var(--surface);
+      }
+      .skip-link:not(:focus) {
+        clip-path: inset(50%);
+      }
+      .site-header {
+        background: var(--surface);
+        border-block-start: 4px solid var(--link);
+        border-block-end: 1px solid var(--line);
+      }
+      .header-row,
+      .site-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .header-row {
+        justify-content: space-between;
+        gap: 0.25rem 1.25rem;
+        padding-block: 0.55rem;
+      }
+      .site-nav {
+        gap: 0.25rem;
+      }
+      .brand,
+      .site-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.75rem;
+      }
+      .brand {
+        color: var(--ink);
+        font:
+          700 1.2rem / 1.2 Jost,
+          system-ui,
+          sans-serif;
+      }
+      .site-nav a {
+        padding-inline: 0.55rem;
+        font-size: 0.9375rem;
+      }
+      .site-nav [aria-current="page"] {
+        background: var(--active);
+        font-weight: 650;
+      }
+      main {
+        padding-block: clamp(1.75rem, 5vw, 3.5rem) 2rem;
+      }
+      .page-heading {
+        border-block-end: 1px solid var(--line);
+        padding-block-end: 1rem;
+        margin-block-end: 1.5rem;
+      }
+      h1,
+      h2 {
+        font-family: Jost, system-ui, sans-serif;
+        line-height: 1.2;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3rem);
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        margin-block: 1.75rem 0.65rem;
+        font-size: 1.3rem;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.25rem;
+        margin-block: 0.65rem 0;
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+      main p,
+      main ul {
+        max-inline-size: 70ch;
+        margin-block: 0 0.8rem;
+      }
+      ul {
+        padding-inline-start: 1.4rem;
+      }
+      li + li {
+        margin-block-start: 0.6rem;
+      }
+      .site-footer {
+        border-block-start: 1px solid var(--line);
+        padding-block: 1rem 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="https://weatherwayapp.netlify.app/"
+          >WeatherWay</a
+        >
+        <nav class="site-nav" aria-label="Support and policies">
+          <a href="/support.html">Support</a>
+          <a href="/privacy.html" aria-current="page">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="shell" tabindex="-1">
+      <div class="page-heading">
+        <h1>Privacy Policy</h1>
+        <p class="meta">
+          <span
+            ><strong>Effective date:</strong>
+            <time datetime="2026-12-01">December 1, 2026</time></span
+          >
+          <span><strong>Publisher:</strong> WeatherWay</span>
+        </p>
+      </div>
+      <p>
+        This policy covers the
+        <a href="https://weatherwayapp.netlify.app/">WeatherWay website</a> and
+        the WeatherWay integration for AI assistants. It does not replace the
+        privacy policies of the AI service or data providers you use.
+      </p>
+
+      <h2>What information is used</h2>
+      <ul>
+        <li>
+          <strong>Automatic location lookup:</strong> When the weather page
+          loads, your browser contacts
+          <a href="https://www.geoapify.com/">Geoapify</a>. Geoapify receives
+          your IP address as part of that request and estimates your city and
+          approximate coordinates. The site sends the estimated city to
+          WeatherAPI.com for the weather and forecast, and the estimated
+          coordinates to OpenWeather for air quality. This lookup does not use
+          your device’s GPS.
+        </li>
+        <li>
+          <strong>City search:</strong> When you search for a city on the
+          website, your browser sends that search to WeatherAPI.com. The site
+          uses the coordinates returned by WeatherAPI.com to request air-quality
+          data from OpenWeather. Results can include a place name, coordinates,
+          and the time of the reading.
+        </li>
+        <li>
+          <strong>Lookups from an AI assistant:</strong> The assistant can send
+          a place, coordinates, and a forecast period to the integration.
+          Depending on the client and tool, the request can also include the
+          text of your weather query or a description of what you asked for.
+          WeatherWay does not need your account password, payment details, or
+          home address to answer a weather question.
+        </li>
+        <li>
+          <strong>Technical information:</strong> Website and integration hosts
+          can process connection information such as IP addresses, request
+          times, and errors to serve requests, prevent abuse, and troubleshoot.
+          Some integration logs may include search values or excerpts of weather
+          results.
+        </li>
+        <li>
+          <strong>Support:</strong> When you email us, we receive your email
+          address and what you choose to include in the message. We use that
+          information to respond and troubleshoot.
+        </li>
+      </ul>
+
+      <h2>Who receives information</h2>
+      <ul>
+        <li>
+          On the website, Geoapify receives the page-load location request.
+          <a href="https://www.weatherapi.com/">WeatherAPI.com</a> and
+          <a href="https://openweathermap.org/">OpenWeather</a> receive the
+          location and parameters needed for their respective lookups.
+        </li>
+        <li>
+          <a href="https://www.netlify.com/">Netlify</a> hosts the site. The
+          weather page also loads Font Awesome assets and WeatherAPI.com images.
+          The services that deliver those files can receive connection
+          information when your browser requests them.
+        </li>
+        <li>
+          SoftTech AI operates the MCP connection that links WeatherWay to AI
+          clients. It receives tool requests, passes the lookup inputs needed by
+          the weather provider, and sends the result back to the AI client. The
+          AI service handles your conversation and may keep the returned result
+          under its own policy and your settings.
+        </li>
+      </ul>
+
+      <h2>How long information is kept</h2>
+      <ul>
+        <li>
+          <strong>Request logs:</strong> Retention depends on the service that
+          holds the logs and its settings. This policy does not specify a fixed
+          retention period for website, integration, or weather-provider logs.
+        </li>
+        <li>
+          <strong>Support email:</strong> Messages and replies may remain in the
+          support mailbox after we respond. This policy does not specify a fixed
+          deletion schedule for support email.
+        </li>
+        <li>
+          <strong>Weather cards:</strong> The integration can save results in
+          browser storage and, where supported, in the AI client’s widget state
+          so it can restore the display. The browser cache can restore
+          timestamped results up to 15 minutes old. That check does not delete
+          the saved data. The AI service handles its own copies, including
+          conversation history, under its policy and your settings.
+        </li>
+      </ul>
+
+      <h2>Your choices</h2>
+      <p>
+        Use a city name instead of a private address when that gives you the
+        information you need. If you prefer not to make the automatic IP lookup,
+        avoid opening the weather page. You can stop using or remove the
+        integration and manage chat history using the controls your AI platform
+        provides. Clearing the integration’s stored site data in your browser
+        does not remove copies held by a host, provider, or AI service.
+      </p>
+      <p>
+        To ask what information we hold, request a correction or deletion, or
+        raise a privacy concern, email
+        <a href="mailto:hafizareebirfan@gmail.com">hafizareebirfan@gmail.com</a
+        >. We will handle requests under applicable law and may need enough
+        information to verify and locate the data. Don’t send identification
+        documents or other sensitive information unless we explain why they are
+        needed.
+      </p>
+      <p>
+        If this policy changes, we will post the updated policy and effective
+        date here. See also <a href="/support.html">WeatherWay Support</a> and
+        the <a href="/terms.html">Terms of Use</a>.
+      </p>
+    </main>
+    <footer class="shell site-footer">
+      <a href="https://weatherwayapp.netlify.app/">Back to WeatherWay</a>
+    </footer>
+  </body>
+</html>
