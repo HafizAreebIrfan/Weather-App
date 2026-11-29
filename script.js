@@ -70,22 +70,39 @@ window.addEventListener("load", async () => {
   //ipurl
   let ipurl = "/.netlify/functions/ipinfo";
   let ipresponse = await fetch(ipurl);
+  if (!ipresponse.ok) return;
   let ipdata = await ipresponse.json();
+
+  const latitude = ipdata.location?.latitude;
+  const longitude = ipdata.location?.longitude;
+  const locationQuery =
+    latitude !== undefined && longitude !== undefined
+      ? `${latitude},${longitude}`
+      : ipdata.city?.name;
+  if (!locationQuery) return;
+
   //weather api
-  let weatherURLBase = `/.netlify/functions/weather?q=${encodeURIComponent(ipdata.city.name)}&days=5`;
+  let weatherURLBase = `/.netlify/functions/weather?q=${encodeURIComponent(locationQuery)}&days=5`;
   let weatherresponse = await fetch(weatherURLBase);
   let weatherdata = await weatherresponse.json();
   //airquality api
-  let airqualityURL = `/.netlify/functions/airquality?lat=${encodeURIComponent(ipdata.location.latitude)}&lon=${encodeURIComponent(ipdata.location.longitude)}`;
-  let airqualityresponse = await fetch(airqualityURL);
-  let airqualitydata = await airqualityresponse.json();
-  
+  let airqualitydata = null;
+  if (latitude !== undefined && longitude !== undefined) {
+    let airqualityURL = `/.netlify/functions/airquality?lat=${encodeURIComponent(latitude)}&lon=${encodeURIComponent(longitude)}`;
+    let airqualityresponse = await fetch(airqualityURL);
+    airqualitydata = await airqualityresponse.json();
+  }
+
   weatherinfo(weatherresponse, weatherdata, airqualitydata);
+  if (!weatherresponse.ok || !weatherdata.location) return;
+
   //forecast api
-  let forecastURL = `/.netlify/functions/weather?q=${encodeURIComponent(ipdata.city.name)}&days=5`;
+  let forecastURL = `/.netlify/functions/weather?q=${encodeURIComponent(locationQuery)}&days=5`;
   let forecastresponse = await fetch(forecastURL);
-  let forecastdata = await forecastresponse.json();
-  forecastinfo(forecastdata);
+  if (forecastresponse.ok) {
+    let forecastdata = await forecastresponse.json();
+    forecastinfo(forecastdata);
+  }
 
   //update date time day
   const getDayDateTime = async () => {
@@ -414,8 +431,8 @@ const weatherinfo = async (weatherresponse, weatherdata, airqualitydata) => {
         night: "./assets/patchysleetnight.jpg",
       },
       185: {
-        day: "./assets/freezingdrizzleday.jpg",
-        night: "./assets/freezingdrizzlenight.jpg",
+        day: "./assets/freezingdrizzleday.jpeg",
+        night: "./assets/freezingdrizzlenight.jpeg",
       },
       200: {
         day: "./assets/thunderybreaksday.jpg",
@@ -507,15 +524,15 @@ const weatherinfo = async (weatherresponse, weatherdata, airqualitydata) => {
       },
       332: {
         day: "./assets/heavysnowday.jpeg",
-        night: "./assets/heavysnownight.jpeg",
+        night: "./assets/haevysnownight.jpeg",
       },
       335: {
         day: "./assets/heavysnowday.jpeg",
-        night: "./assets/heavysnownight.jpeg",
+        night: "./assets/haevysnownight.jpeg",
       },
       338: {
         day: "./assets/heavysnowday.jpeg",
-        night: "./assets/heavysnownight.jpeg",
+        night: "./assets/haevysnownight.jpeg",
       },
       350: {
         day: "./assets/icepalletsday.jpeg",
@@ -551,11 +568,11 @@ const weatherinfo = async (weatherresponse, weatherdata, airqualitydata) => {
       },
       374: {
         day: "./assets/icepalletsday.jpeg",
-        night: "./assets/icepalletsnight.jpeg",
+        night: "./assets/icepalletsnight.jpg",
       },
       377: {
         day: "./assets/icepalletsday.jpeg",
-        night: "./assets/icepalletsnight.jpeg",
+        night: "./assets/icepalletsnight.jpg",
       },
       386: {
         day: "./assets/patchylightrainwiththunderday.jpg",
